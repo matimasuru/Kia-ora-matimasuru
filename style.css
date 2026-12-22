@@ -34,3 +34,36 @@ button[aria-pressed=true]{background:#161616;color:#fff}
 #mark{position:absolute;top:-4px;width:4px;height:24px;background:#161616}
 #kanji{font-size:120px;line-height:1.2;color:var(--a)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}}
+
+/* ===== 紹介ページ（モックアップ準拠） ===== */
+.home{max-width:390px;box-sizing:border-box;padding:12px 24px 64px;position:relative;font-family:Inter,"Zen Kaku Gothic New",sans-serif;color:#181818}
+.colour .home{font-family:"Zen Kaku Gothic New",sans-serif;color:#1d1d1f}
+body.colour{background:#fff}
+body:not(.colour) .pop,body.colour .mono{display:none}
+.home nav{align-items:center;font-size:13px;font-weight:700;position:relative}
+.home nav a{color:inherit;text-decoration:none;font-weight:400;padding:11px 0}
+.colour .home nav a{font-weight:700}
+.label{font:400 11px/1.6 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#66665f;text-transform:uppercase;margin:44px 0 12px}
+.colour .label{font:700 20px/1.4 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;color:#1d1d1f;text-transform:none;text-align:center}
+.home h1.big{font-size:104px;line-height:1;letter-spacing:-.07em;margin:28px 0 36px;white-space:nowrap}
+.home h1.big span{color:#73736c}
+.lead{font-size:20px;line-height:1.5;font-weight:600;margin:0 0 40px}
+.home .ph{background:#f3f3f3;font-size:12px}
+.home .mono .ph{background:#e4e4de}
+.home .wide{width:100%;height:220px;border-radius:0}.wide img{border-radius:0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #cfcfc8;padding:18px 0}
+.item b{font-size:19px;line-height:1.4}.item small{font-size:13px;margin-top:4px;color:#66665f}
+.item .ph{width:64px;height:64px;flex:none}
+.ring{position:relative;width:100%;aspect-ratio:1;margin-top:40px}
+.home .ring .ph{position:absolute;left:13.45%;top:13.45%;width:73.1%;height:73.1%}
+.ring svg{position:absolute;inset:0;width:100%;animation:spin 30s linear infinite}
+.pop h1{font-size:32px;line-height:1.4;letter-spacing:0;text-align:center;margin:32px 0 8px}
+.pop>p{font-size:14px;text-align:center;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cell .ph{width:132px;height:132px;border:8px solid var(--c)}
+.cell b{font-size:15px}.cell small{font-size:12px;line-height:1.4;color:#555}
+.colour .shared{text-align:center}
+.blob{position:absolute;border-radius:60% 40% 55% 45%;pointer-events:none}
+.burst{z-index:9;animation:burst 1.6s ease-out forwards}
+@keyframes burst{0%{clip-path:circle(0 at 50% 100%)}45%{clip-path:circle(150% at 50% 100%);opacity:1}100%{clip-path:circle(150% at 50% 100%);opacity:0}}
