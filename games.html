@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nice to meet you</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><main class="center">
+<nav><a href="index.html">← About me</a></nav>
+<h2>Omikuji</h2><p>Draw your Japanese fortune.</p>
+<div id="box">御籤</div><button id="draw">Shake the box</button>
+<div id="slip" aria-live="polite"></div>
+<h2>Daruma Otoshi</h2><p>Swipe the tower sideways when the line is in the zone.</p>
+<div><button data-l="0">Easy</button> <button data-l="1">Normal</button> <button data-l="2">Hard</button></div>
+<div id="tower" tabindex="0" aria-label="Swipe, or press Enter, to hit"></div>
+<div id="meter"><div id="zone"></div><div id="mark"></div></div>
+<p id="msg" aria-live="polite"></p><button id="again">Play again</button>
+<h2>Today's kanji</h2><div id="kanji" lang="ja"></div><p id="mean"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script><script src="content.js"></script>
+<script>
+const C=CONTENT,$=id=>document.getElementById(id),party=()=>window.confetti?.({particleCount:100,spread:80,disableForReducedMotion:true});
+try{if(sessionStorage.colour)document.body.classList.add("colour")}catch(e){}
+$("draw").onclick=()=>{const box=$("box");$("draw").disabled=true;$("slip").textContent="";box.classList.add("shake");
+ setTimeout(()=>{box.classList.remove("shake");$("draw").disabled=false;const [f,m]=C.fortunes[Math.random()*C.fortunes.length|0];
+ const d=document.createElement("div");d.className="slip";d.innerHTML="<h3></h3><p></p>";d.firstChild.textContent=f;d.lastChild.textContent=m;$("slip").append(d)},900)};
+const levels=[[60,1100],[36,700],[18,420]];let level=0,left,over,pos=0;
+function reset(){left=4;over=false;$("msg").textContent="";$("tower").innerHTML='<div id="daruma">◉◉</div>'+[1,2,3,4].map(n=>`<div class="block" style="background:var(--c${n})"></div>`).join("");
+ const w=levels[level][0];$("zone").style.cssText=`left:${50-w/2}%;width:${w}%`;
+ document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===level))}
+function hit(dir){if(over)return;
+ if(Math.abs(pos-50)<=levels[level][0]/2){const b=$("tower").lastElementChild;over=true;b.style.translate=dir*400+"px";
+  setTimeout(()=>{if(!b.isConnected)return;b.remove();over=--left===0;$("msg").textContent=left?`Nice! ${left} to go.`:"Sugoi! You did it!";if(!left)party()},300)}
+ else{over=true;$("daruma").style.rotate=dir*100+"deg";$("msg").textContent="Oh no! The daruma fell."}}
+let x=null;const t=$("tower");
+t.onpointerdown=e=>{x=e.clientX;t.setPointerCapture(e.pointerId)};
+t.onpointermove=e=>{if(x!==null&&Math.abs(e.clientX-x)>30){hit(Math.sign(e.clientX-x));x=null}};
+t.onpointerup=t.onpointercancel=()=>x=null;
+t.onkeydown=e=>{if(e.key==="Enter")hit(1)};
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=+b.dataset.l;reset()});
+$("again").onclick=reset;reset();
+(function tick(now){pos=50+48*Math.sin((now||0)/levels[level][1]*2);$("mark").style.left=pos+"%";requestAnimationFrame(tick)})();
+const now=new Date(),day=Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5);
+const [k,r,m]=C.kanji[day%C.kanji.length];$("kanji").textContent=k;$("mean").textContent=r+" : "+m;
+</script></body></html>

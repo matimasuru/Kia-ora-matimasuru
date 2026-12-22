@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nice to meet you</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav><span></span><a href="games.html">Games →</a></nav>
+<h1 id="name"></h1><div id="nick"></div><p id="intro"></p>
+<div class="hero"><div class="ph" id="me"></div>
+<svg viewBox="0 0 340 340" aria-hidden="true"><path id="r" fill="none" d="M170 20a150 150 0 1 1-.1 0"/><text font-size="15" font-weight="700"><textPath href="#r" textLength="935">NICE TO MEET YOU ・ KIA ORA ・ はじめまして ・</textPath></text></svg></div>
+<h2>Things I love</h2><div id="likes"></div>
+<h2>Where I'm from</h2><b id="town"></b><p id="rec"></p>
+<h2>A little Japanese</h2><div id="words"></div>
+<h2>Let's stay in touch</h2><a id="insta" target="_blank" rel="noopener"></a>
+<p id="end" class="center">Thanks for reading!</p>
+<div id="check"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script><script src="content.js"></script>
+<script>
+const C=CONTENT,$=id=>document.getElementById(id),missing=[];
+function photo(box,src){const i=new Image();i.alt="";i.onload=()=>box.replaceChildren(i);i.onerror=()=>{box.textContent=src;missing.push("写真がない: "+src);check()};i.src=src}
+function check(){if(location.hash!=="#check")return;const stars=Object.entries(C).filter(([k,v])=>JSON.stringify(v).includes("★")).map(([k])=>"未入力: "+k);$("check").innerText="【確認リスト】\n"+([...stars,...missing].join("\n")||"全部OK！")}
+$("name").textContent=C.name+".";
+$("name").style.fontSize=Math.min(96,600/C.name.length)+"px";
+$("nick").textContent="Call me "+C.nickname;
+$("intro").textContent=C.intro;
+photo($("me"),"images/me.jpg");
+C.likes.forEach((l,n)=>{const d=document.createElement("div");d.className="row reveal";d.innerHTML=`<div class="ph" style="--c:var(--c${n%4+1})"></div><div><b></b><small></small></div>`;d.querySelector("b").textContent=l.title;d.querySelector("small").textContent=l.ask;$("likes").append(d);photo(d.querySelector(".ph"),l.photo)});
+$("town").textContent=C.hometown;$("rec").textContent=C.recommend;
+C.words.forEach(([r,j,m])=>{const d=document.createElement("p");d.className="reveal";d.innerHTML="<b></b><small></small>";d.firstChild.textContent=r+"（"+j+"）";d.lastChild.textContent=m;$("words").append(d)});
+$("insta").textContent="Instagram @"+C.instagram;$("insta").href="https://instagram.com/"+C.instagram;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")));
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+function colour(){
+ if(document.body.classList.contains("colour")||scrollY<200||$("end").getBoundingClientRect().top>innerHeight-20)return;
+ const b=document.createElement("div");b.className="burst";document.body.append(b);setTimeout(()=>b.remove(),1500);
+ document.body.classList.add("colour");
+ try{sessionStorage.colour=1}catch(e){}
+ window.confetti?.({particleCount:160,spread:90,origin:{y:.9},disableForReducedMotion:true});
+}
+addEventListener("scroll",colour,{passive:true});addEventListener("hashchange",check);check();
+</script></body></html>
