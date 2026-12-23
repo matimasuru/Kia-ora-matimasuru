@@ -6,7 +6,7 @@ window.CONTENT = {
   // 呼んでほしい名前
   nickname: "★Nickname",
   // ひとこと自己紹介（英語）
-  intro: "I'm a junior software engineer from Japan.",
+  intro: "I'm joining from Tokyo, Japan.",
   // Instagramのユーザー名（@は書かない）
   instagram: "★username",
   // 出身地と、おすすめ（英語）
