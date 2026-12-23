@@ -30,3 +30,44 @@ svg{display:block;margin:auto;overflow:visible;font-family:"Shippori Mincho",ser
 .card{width:220px;margin:auto;padding:24px 0;background:#fffdf7;border:1px solid #c6a15b;outline:6px solid #f4eee2;position:relative}
 #kanji{font:140px/1.3 "Yuji Syuku","Shippori Mincho",serif}
 .seal{position:absolute;right:14px;bottom:14px;background:#b7372c;color:#fff;font:16px/1 "Shippori Mincho",serif;padding:6px}
+.wipe{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#b5c4f5,#f4b3c8,#f1d585);animation:wipe .65s ease-in forwards}
+@keyframes wipe{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(160% at var(--x) var(--y))}}
+.w{display:inline-block;white-space:nowrap}.ch{display:inline-block;animation:rise .9s both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;translate:0 28px;filter:blur(8px)}}
+.rv{opacity:0;translate:0 28px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;translate:0}
+h2.rv::after{flex:0;transition:flex 1.2s .3s}h2.in::after{flex:1}
+.halo{position:relative;width:256px;height:256px;margin:8px -20px 24px auto}
+.halo #me{position:absolute;inset:28px;margin:0;width:200px;height:200px;animation:pop 1.1s .5s both cubic-bezier(.3,1.5,.5,1)}
+.halo svg{position:absolute;inset:0;animation:spin 36s linear infinite;fill:#8a7144}
+@keyframes spin{to{rotate:360deg}}@keyframes pop{from{opacity:0;scale:.6}}
+.row .ph{transition:rotate .6s,scale .6s}.row:hover .ph,.row:active .ph{rotate:12deg;scale:1.08}
+.cta{margin-top:96px;text-align:center;background:#fffdf7;border:1px solid #c6a15b;outline:6px solid #f4eee2;padding:32px 16px}
+.cta svg{width:110px;margin:8px auto;transform-origin:50% 100%;animation:rock 1.6s ease-in-out infinite}
+@keyframes rock{0%,100%{rotate:-12deg}50%{rotate:12deg}}
+.play{display:block;margin:16px 0 8px;padding:14px;border-radius:99px;background:#b7372c;color:#fff;font-weight:500;font-size:21px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #b7372c99}100%{box-shadow:0 0 0 18px #b7372c00}}
+#gwrap{touch-action:pan-y;position:relative}
+#daruma{animation:sway 2.4s ease-in-out infinite;transform-origin:0 54px}
+@keyframes sway{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+#slip{animation:unfold 1s cubic-bezier(.2,.9,.3,1.2);position:relative}
+@keyframes unfold{from{transform:perspective(600px) rotateX(-95deg);opacity:0}}
+.stamp{position:absolute;top:12px;right:12px;width:44px;height:44px;border:2px solid #b7372c;border-radius:50%;color:#b7372c;font-size:13px;display:grid;place-items:center;rotate:-14deg;animation:stamp .4s .9s both}
+@keyframes stamp{from{opacity:0;scale:3}}
+.card.rv #kanji{clip-path:inset(0 0 100%)}.card.in #kanji{clip-path:inset(0);transition:clip-path 1.6s .4s}
+.card.rv .seal{opacity:0}.card.in .seal{opacity:1;animation:stamp .4s 1.9s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;translate:0}.card.rv #kanji{clip-path:none}.card.rv .seal{opacity:1}}
+.page{overflow:clip}
+.page{max-width:none}main{max-width:430px;margin:auto;box-sizing:border-box}
+.ink{animation:float ease-in-out infinite alternate}
+@keyframes float{from{translate:-7px -5px;rotate:-4deg;scale:.97}to{translate:7px 9px;rotate:4deg;scale:1.05}}
+nav{align-items:center}p,small{text-wrap:pretty}.center p{text-wrap:balance}
+.word{display:block;padding:12px 4px;border-bottom:1px solid #ece7de}.word>small{display:block}
+.cta{padding:8px 12px 28px;margin-left:-12px;margin-right:-12px}
+.cta svg{animation:none;margin:auto;width:100%}.cta .lanterns{margin-bottom:8px}
+.lant{animation:swing 3s ease-in-out infinite alternate}@keyframes swing{from{rotate:-5deg}to{rotate:5deg}}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}
+.g{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid #e6dcc4;border-radius:12px;padding:12px 6px;line-height:1.4}
+.g svg,.cta .g svg{height:104px;margin-bottom:8px}.g #daruma{animation:sway 1.6s ease-in-out infinite}
+.mini{position:relative;height:104px;width:100%;margin-bottom:8px;display:grid;place-items:center;font:62px "Yuji Syuku","Shippori Mincho",serif;background:#fffdf7;border:1px solid #c6a15b;box-sizing:border-box}
+.mini i{position:absolute;right:5px;bottom:5px;font:normal 11px/1 "Shippori Mincho",serif;background:#b7372c;color:#fff;padding:4px}
+a.btn{display:inline-block}
