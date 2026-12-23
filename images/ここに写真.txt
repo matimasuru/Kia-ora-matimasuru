@@ -1,1 +1,1 @@
-me.jpg / sushi.jpg / coding.jpg / ski.jpg
+sushi.jpg / coding.jpg / ski.jpg（顔写真は face フォルダへ）

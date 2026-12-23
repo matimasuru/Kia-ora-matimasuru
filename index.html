@@ -19,15 +19,15 @@
 <a class="g" href="games.html"><span class="mini">夢<i>遊</i></span><b>Kanji</b><small>Today’s word</small></a>
 </div><a class="play" href="games.html">Play Japanese games →</a></section>
 <pre id="check"></pre>
-</main></div><script src="content.js"></script><script src="paint.js"></script><script src="art.js"></script><script>document.getElementById("t-daruma").innerHTML=defs+[0,1,2,3].map(k=>disc(262-38*k,k)).join("")+daruma(96,true)</script><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</main></div><script src="content.js"></script><script src="face.js"></script><script src="paint.js"></script><script src="art.js"></script><script>document.getElementById("t-daruma").innerHTML=defs+[0,1,2,3].map(k=>disc(262-38*k,k)).join("")+daruma(96,true)</script><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
 const C=CONTENT,$=id=>document.getElementById(id),ok=s=>s&&!s.includes("★"),missing=new Set();
-function photo(box,src){const i=new Image();i.alt="";i.onload=()=>box.replaceChildren(i);i.onerror=()=>{missing.add("写真がない: "+src);check()};i.src=src}
+function photo(box,src,name=src){const i=new Image();i.alt="";i.onload=()=>box.replaceChildren(i);i.onerror=()=>{missing.add("写真がない: "+name);check()};i.src=src}
 function check(){if(location.hash!=="#check")return;const s=Object.entries(C).filter(([,v])=>JSON.stringify(v).includes("★")).map(([k])=>"未入力: "+k);$("check").textContent="【確認リスト】\n"+([...s,...missing].join("\n")||"全部OK！")}
 $("hello").textContent=C.greeting||"Kia ora!";
 $("intro").textContent=C.intro;
 if(ok(C.nickname))$("nick").textContent="Please call me "+C.nickname+".";
-photo($("me"),"images/me.jpg");
+photo($("me"),(window.FACE_PHOTO||"images/me.jpg").split("/").map(encodeURIComponent).join("/"),"顔写真（images/face）");
 C.likes.forEach((l,n)=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<div class="ph">${["寿","創","雪"][n%3]}</div><div><b></b><small></small></div>`;d.querySelector("b").textContent=l.title;d.querySelector("small").textContent=l.ask;$("likes").append(d);photo(d.firstChild,l.photo)});
 if(ok(C.hometown))$("town").textContent=C.hometown;else $("from").hidden=true;
 if(ok(C.recommend))$("rec").textContent=C.recommend;
