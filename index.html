@@ -1,69 +1,33 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nice to meet you</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head>
-<body><main class="home">
-<div class="pop" aria-hidden="true">
-<i class="blob" style="left:-24px;top:80px;width:70px;height:54px;background:#ffd45c"></i>
-<i class="blob" style="right:-14px;top:120px;width:66px;height:80px;background:#ff8f7a"></i>
-<i class="blob" style="left:-18px;top:400px;width:48px;height:60px;background:#7ec8f0"></i>
-<i class="blob" style="right:-24px;top:450px;width:70px;height:46px;background:#8fd39a"></i>
-</div>
-<nav><span id="brand"></span><a href="games.html">GAMES</a></nav>
-
-<section class="mono">
-<div class="label" style="margin:72px 0 0">Software engineer from Japan</div>
-<h1 class="big" id="big"></h1>
-<p class="lead">Kia ora.<br>Let's talk about what we love.</p>
-<div class="ph wide" data-me></div>
-<div class="label">Things I love</div>
-<div id="rows"></div>
-</section>
-
-<section class="pop">
-<div class="ring"><div class="ph" data-me></div>
-<svg viewBox="0 0 342 342" role="img" aria-label="Nice to meet you"><path id="r" fill="none" d="M171 21a150 150 0 1 1-.1 0"/><text font-size="15" font-weight="700" fill="#1d1d1f"><textPath href="#r" textLength="935">NICE TO MEET YOU ・ KIA ORA ・ はじめまして ・</textPath></text></svg></div>
-<h1 id="im"></h1><p id="intro"></p>
-<div class="grid" id="circles"></div>
-</section>
-
-<div class="shared">
-<h2 class="label">Where I'm from</h2><b id="town"></b><p id="rec"></p>
-<h2 class="label">A little Japanese</h2><div id="words"></div>
-<h2 class="label">Stay in touch</h2><a id="insta" target="_blank" rel="noopener"></a>
-<p id="end">Thanks for reading!</p>
-<div id="check"></div>
-</div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<script src="content.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yuto Matsui</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="page"><main>
+<nav><span>Japan</span><a href="games.html">Games</a></nav>
+<h1 id="name"></h1><div class="ja" lang="ja">松井 湧丈</div>
+<div class="ph" id="me">松</div>
+<p>Nice to meet you.<br><span id="intro"></span><br><span id="nick"></span></p>
+<h2>Things I love</h2><div id="likes"></div>
+<section id="from"><h2>Where I'm from</h2><div id="town"></div><small id="rec"></small></section>
+<h2>A little Japanese</h2><div id="words"></div>
+<section id="touch"><h2>Stay in touch</h2><a id="insta" target="_blank" rel="noopener"></a></section>
+<p id="end" class="center" style="margin-top:88px"><span class="ja">ありがとう</span><br>Thank you for reading.</p>
+<pre id="check"></pre>
+</main></div><script src="content.js"></script><script src="paint.js"></script>
 <script>
-const C=CONTENT,$=id=>document.getElementById(id),missing=new Set();
-function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-function photo(box,src,label){box.textContent=label;const i=new Image();i.alt="";i.onload=()=>box.replaceChildren(i);i.onerror=()=>{missing.add("写真がない: "+src);check()};i.src=src}
-function check(){if(location.hash!=="#check")return;const stars=Object.entries(C).filter(([k,v])=>JSON.stringify(v).includes("★")).map(([k])=>"未入力: "+k);$("check").innerText="【確認リスト】\n"+([...stars,...missing].join("\n")||"全部OK！")}
-$("brand").textContent=C.name+".";
-$("big").append(C.name,el("span","","."));
-function fit(){const h=$("big");let s=104;h.style.fontSize=s+"px";while(h.scrollWidth>h.clientWidth&&s>32)h.style.fontSize=--s+"px"}
-fit();document.fonts.ready.then(fit);
-$("im").textContent="I'm "+C.nickname;
+const C=CONTENT,$=id=>document.getElementById(id),ok=s=>s&&!s.includes("★"),missing=new Set();
+function photo(box,src){const i=new Image();i.alt="";i.onload=()=>box.replaceChildren(i);i.onerror=()=>{missing.add("写真がない: "+src);check()};i.src=src}
+function check(){if(location.hash!=="#check")return;const s=Object.entries(C).filter(([,v])=>JSON.stringify(v).includes("★")).map(([k])=>"未入力: "+k);$("check").textContent="【確認リスト】\n"+([...s,...missing].join("\n")||"全部OK！")}
+$("name").innerHTML=C.name.split(" ").join("<br>");
 $("intro").textContent=C.intro;
-document.querySelectorAll("[data-me]").forEach(b=>photo(b,"images/me.jpg","My photo"));
-C.likes.forEach((l,n)=>{
- const row=el("div","item"),text=el("div"),a=el("div","ph");
- text.append(el("b","",l.title),el("small","",l.ask));row.append(text,a);$("rows").append(row);photo(a,l.photo,"Photo");
- const cell=el("div","cell"),b=el("div","ph");b.style.setProperty("--c",["#ffb4a2","#a9c5ff","#9fe0f5","#b9e6b0"][n%4]);
- cell.append(b,el("b","",l.title),el("small","",l.ask));$("circles").append(cell);photo(b,l.photo,"Photo")});
-$("town").textContent=C.hometown;$("rec").textContent=C.recommend;
-C.words.forEach(([r,j,m])=>{const p=el("p");p.append(el("b","",r+"（"+j+"）"),el("small","",m));$("words").append(p)});
-$("insta").textContent="Instagram @"+C.instagram;$("insta").href="https://instagram.com/"+C.instagram;
-let done=false;
-function colour(){
- if(done||scrollY<200||$("end").getBoundingClientRect().top>innerHeight-20)return;
- done=true;
- const b=el("div","burst");document.body.append(b);setTimeout(()=>b.remove(),1700);
- setTimeout(()=>{document.body.classList.add("colour");scrollTo(0,0);window.confetti?.({particleCount:160,spread:90,origin:{y:.8},disableForReducedMotion:true})},750);
- try{sessionStorage.colour=1}catch(e){}
-}
-addEventListener("scroll",colour,{passive:true});addEventListener("hashchange",check);check();
+if(ok(C.nickname))$("nick").textContent="Please call me "+C.nickname+".";
+photo($("me"),"images/me.jpg");
+C.likes.forEach((l,n)=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<div class="ph">${["寿","創","夢","雪"][n%4]}</div><div><b></b><small></small></div>`;d.querySelector("b").textContent=l.title;d.querySelector("small").textContent=l.ask;$("likes").append(d);photo(d.firstChild,l.photo)});
+if(ok(C.hometown))$("town").textContent=C.hometown;else $("from").hidden=true;
+if(ok(C.recommend))$("rec").textContent=C.recommend;
+C.words.forEach(([r,j,m])=>$("words").insertAdjacentHTML("beforeend",`<div class="word"><span>${r} <small lang="ja">${j}</small></span><small>${m}</small></div>`));
+if(ok(C.instagram)){$("insta").textContent="Instagram  @"+C.instagram;$("insta").href="https://instagram.com/"+C.instagram}else $("touch").hidden=true;
+addEventListener("load",()=>{
+ const h=document.querySelector(".page").scrollHeight;
+ paint("",[[1,30,80,"#6f8fe0"],[.86,100,48,"#a878cc"],[0,330,66,"#ee7ba6"],[1,760,58,"#e4ae38"],[0,h-60,76,"#55b59a"]]);
+ const bloom=paint("bloom",[[0,90,60,"#e4ae38"],[1,460,70,"#55b59a"],[0,820,70,"#6f8fe0"],[1,h-260,90,"#ee7ba6"],[.1,h-420,50,"#a878cc"]]);
+ new IntersectionObserver(e=>{if(e[0].isIntersecting&&scrollY>100)bloom.classList.add("on")}).observe($("end"));
+});
+addEventListener("hashchange",check);check();
 </script></body></html>

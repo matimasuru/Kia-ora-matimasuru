@@ -1,39 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nice to meet you</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><main class="center">
-<nav><a href="index.html">← About me</a></nav>
-<h2>Omikuji</h2><p>Draw your Japanese fortune.</p>
-<div id="box">御籤</div><button id="draw">Shake the box</button>
-<div id="slip" aria-live="polite"></div>
-<h2>Daruma Otoshi</h2><p>Swipe the tower sideways when the line is in the zone.</p>
-<div><button data-l="0">Easy</button> <button data-l="1">Normal</button> <button data-l="2">Hard</button></div>
-<div id="tower" tabindex="0" aria-label="Swipe, or press Enter, to hit"></div>
-<div id="meter"><div id="zone"></div><div id="mark"></div></div>
-<p id="msg" aria-live="polite"></p><button id="again">Play again</button>
-<h2>Today's kanji</h2><div id="kanji" lang="ja"></div><p id="mean"></p>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script><script src="content.js"></script>
-<script>
-const C=CONTENT,$=id=>document.getElementById(id),party=()=>window.confetti?.({particleCount:100,spread:80,disableForReducedMotion:true});
-try{if(sessionStorage.colour)document.body.classList.add("colour")}catch(e){}
-$("draw").onclick=()=>{const box=$("box");$("draw").disabled=true;$("slip").textContent="";box.classList.add("shake");
- setTimeout(()=>{box.classList.remove("shake");$("draw").disabled=false;const [f,m]=C.fortunes[Math.random()*C.fortunes.length|0];
- const d=document.createElement("div");d.className="slip";d.innerHTML="<h3></h3><p></p>";d.firstChild.textContent=f;d.lastChild.textContent=m;$("slip").append(d)},900)};
-const levels=[[60,1100],[36,700],[18,420]];let level=0,left,over,pos=0;
-function reset(){left=4;over=false;$("msg").textContent="";$("tower").innerHTML='<div id="daruma">◉◉</div>'+[1,2,3,4].map(n=>`<div class="block" style="background:var(--c${n})"></div>`).join("");
- const w=levels[level][0];$("zone").style.cssText=`left:${50-w/2}%;width:${w}%`;
- document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===level))}
-function hit(dir){if(over)return;
- if(Math.abs(pos-50)<=levels[level][0]/2){const b=$("tower").lastElementChild;over=true;b.style.translate=dir*400+"px";
-  setTimeout(()=>{if(!b.isConnected)return;b.remove();over=--left===0;$("msg").textContent=left?`Nice! ${left} to go.`:"Sugoi! You did it!";if(!left)party()},300)}
- else{over=true;$("daruma").style.rotate=dir*100+"deg";$("msg").textContent="Oh no! The daruma fell."}}
-let x=null;const t=$("tower");
-t.onpointerdown=e=>{x=e.clientX;t.setPointerCapture(e.pointerId)};
-t.onpointermove=e=>{if(x!==null&&Math.abs(e.clientX-x)>30){hit(Math.sign(e.clientX-x));x=null}};
-t.onpointerup=t.onpointercancel=()=>x=null;
-t.onkeydown=e=>{if(e.key==="Enter")hit(1)};
-document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=+b.dataset.l;reset()});
-$("again").onclick=reset;reset();
-(function tick(now){pos=50+48*Math.sin((now||0)/levels[level][1]*2);$("mark").style.left=pos+"%";requestAnimationFrame(tick)})();
-const now=new Date(),day=Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5);
-const [k,r,m]=C.kanji[day%C.kanji.length];$("kanji").textContent=k;$("mean").textContent=r+" : "+m;
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yuto Matsui</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="page"><main>
+<nav><a href="index.html">About me</a><span>Japan</span></nav>
+<div class="center"><h1 style="margin-top:56px;font-size:44px">Games</h1></div>
+<h2>Omikuji</h2><div class="center"><p><small>Shake the box. A numbered stick tells your fortune.</small></p>
+<svg width="190" height="340" viewBox="0 0 200 360" aria-hidden="true">
+<g id="tube" style="transform-origin:100px 155px">
+<g id="stick"><rect x="92" y="75" width="16" height="150" rx="3" fill="#ecd29d" stroke="#8a5a2b"/><rect x="92" y="75" width="16" height="12" fill="#b7372c"/><text id="num" x="100" y="111" font-size="12" text-anchor="middle" transform="rotate(180 100 107)"></text></g>
+<path d="M40 60L70 70V256L40 240Z" fill="#8c5a30"/><path d="M70 70H130V256H70Z" fill="#c08a52"/><path d="M130 70L160 60V240L130 256Z" fill="#a56f3d"/>
+<path d="M40 60L70 48H130L160 60L130 70H70Z" fill="#dcb078" stroke="#7a4a24"/><ellipse cx="100" cy="59" rx="11" ry="5" fill="#3a2110"/>
+<path d="M78 80q6 80-2 168M122 76q-5 90 3 170M52 80q5 70-2 150M148 84q-6 60 1 140" stroke="#6b3f1d" fill="none" opacity=".35"/>
+<path d="M40 82L70 92H130L160 82M40 216L70 232H130L160 216" stroke="#4a2a12" stroke-width="5" fill="none"/>
+<rect x="80" y="102" width="40" height="118" fill="#b7372c" stroke="#e8c978" stroke-width="2"/>
+<g id="label" style="transform-origin:100px 161px" fill="#fff6dd" font-size="26" font-weight="700" text-anchor="middle"><text x="100" y="134">御</text><text x="100" y="170">神</text><text x="100" y="206">籤</text></g></g></svg>
+<button class="btn" id="draw">Shake the box</button><div id="out" aria-live="polite"></div></div>
+<h2>Daruma Otoshi</h2><div class="center"><p><small>Swipe across the toy when the line is in the green.</small></p>
+<p><button class="btn" data-l="0">Easy</button> <button class="btn" data-l="1">Normal</button> <button class="btn" data-l="2">Hard</button></p>
+<svg id="game" viewBox="0 0 320 330" tabindex="0" role="img" aria-label="Daruma otoshi. Swipe or press Enter."></svg>
+<div id="meter"><div id="zone"></div><div id="mark"></div></div><p id="msg" aria-live="polite"></p><button class="btn" id="again">Play again</button></div>
+<h2>Today's kanji</h2><div class="center"><div class="card"><div id="kanji" lang="ja"></div><span class="seal">松</span></div><p id="mean" style="margin-top:24px"></p></div>
+</main></div><script src="content.js"></script><script src="paint.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script><script src="games.js"></script></body></html>

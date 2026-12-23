@@ -1,69 +1,32 @@
-:root{--c1:#d8d8d4;--c2:#c4c4c0;--c3:#e4e4e0;--c4:#b4b4b0;--a:#161616;color-scheme:light}
-body.colour{--c1:#ff8f7a;--c2:#7ea6ff;--c3:#6fd0ee;--c4:#86d17a;--a:#d9382c}
-body{margin:0;background:#f8f8f6;color:#161616;font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:430px;margin:auto;padding:16px 24px 64px;overflow:hidden}
-nav{display:flex;justify-content:space-between}
-a{color:var(--a);font-weight:700;text-underline-offset:4px;padding:8px 0}
-h1{line-height:1;letter-spacing:-.06em;margin:48px 0 16px;font-weight:900;overflow-wrap:anywhere}
-h2{font-size:28px;margin:64px 0 16px;color:var(--a);letter-spacing:-.02em}
-img{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:grayscale(1);transition:filter 1.5s}
-.colour img{filter:none}
-.ph{display:grid;place-items:center;border-radius:50%;background:var(--c3);font-size:10px;text-align:center;overflow:hidden;box-sizing:border-box;transition:background 1s,border-color 1s}
-.hero{position:relative;width:100%;aspect-ratio:1;margin-top:32px}
-.hero .ph{position:absolute;inset:14%}
-.hero svg{position:absolute;inset:0;animation:spin 30s linear infinite}
-@keyframes spin{to{rotate:360deg}}
-.row{display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px solid #ccc}
-.row .ph{width:80px;height:80px;border:5px solid var(--c)}
-small{display:block;color:#666}
-.reveal{opacity:0;translate:0 24px;transition:.7s}.reveal.in{opacity:1;translate:0}
-.burst{position:fixed;inset:0;pointer-events:none;background:conic-gradient(#ff8f7a,#ffd45c,#86d17a,#6fd0ee,#7ea6ff,#ff8f7a);animation:burst 1.4s ease-out forwards}
-@keyframes burst{from{clip-path:circle(0 at 50% 100%);opacity:.9}to{clip-path:circle(150% at 50% 100%);opacity:0}}
-button{font:inherit;font-weight:700;min-height:44px;padding:8px 20px;border:2px solid #161616;border-radius:99px;background:none;cursor:pointer}
-button[aria-pressed=true]{background:#161616;color:#fff}
+body{margin:0;background:#fff;color:#2e2c2b;font:18px/1.7 "Cormorant Garamond","Shippori Mincho",serif;letter-spacing:.05em}
+.page{position:relative;max-width:430px;margin:auto;overflow:hidden;min-height:100vh}
+canvas{position:absolute;left:0;top:0;pointer-events:none}
+.bloom{opacity:0;transition:opacity 3s}.bloom.on{opacity:1}
+main{position:relative;padding:20px 32px 80px}
+nav{display:flex;justify-content:space-between;letter-spacing:.25em;font-size:15px}
+a{color:inherit;text-decoration:none;padding:8px 0}
+h1{font-weight:400;font-size:52px;line-height:1.25;letter-spacing:.14em;margin:88px 0 8px}
+h2{font-weight:400;font-size:15px;letter-spacing:.3em;text-transform:uppercase;margin:72px 0 24px;display:flex;align-items:center;gap:16px}
+h2::after{content:"";height:1px;background:#c6a15b;flex:1}
+.ja{font-family:"Shippori Mincho",serif;letter-spacing:.4em;font-size:14px}
+.ph{border-radius:50%;background:#f7f4ef;display:grid;place-items:center;flex:none;overflow:hidden;font-family:"Shippori Mincho",serif;color:#a48a62;box-shadow:0 0 0 1px #c6a15b,0 0 0 6px #fff}
+.ph img{width:100%;height:100%;object-fit:cover}
+#me{width:200px;height:200px;font-size:64px;margin:24px 0 40px auto}
+.row{display:flex;gap:24px;align-items:center;padding:16px 4px;border-bottom:1px solid #ece7de}
+.row .ph{width:72px;height:72px;font-size:28px}
+.row b{font-weight:500;font-size:22px;display:block}small{font-size:15px;color:#6d6863}
+.word{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0}
 .center{text-align:center}
-.shake{animation:shake .15s 6}@keyframes shake{50%{rotate:12deg;translate:0 -8px}}
-.slip{animation:slip .6s}@keyframes slip{from{opacity:0;translate:0 -30px}}
-#box{width:90px;height:130px;margin:16px auto;border:3px solid #161616;border-radius:8px;display:grid;place-items:center;font-size:24px;background:var(--c1)}
-#tower{height:300px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;touch-action:pan-y;user-select:none;cursor:grab}
-#daruma{width:90px;height:90px;border-radius:48%;background:#161616;display:grid;place-items:center;transition:.4s;font-size:32px;color:#fff}
-.colour #daruma{background:#d9382c}
-.block{width:130px;height:40px;border-radius:8px;transition:.3s}
-#meter{position:relative;height:16px;background:#ddd;margin:16px 0}
-#zone{position:absolute;height:100%;background:#777}.colour #zone{background:#3a9d6e}
-#mark{position:absolute;top:-4px;width:4px;height:24px;background:#161616}
-#kanji{font-size:120px;line-height:1.2;color:var(--a)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}}
-
-/* ===== 紹介ページ（モックアップ準拠） ===== */
-.home{max-width:390px;box-sizing:border-box;padding:12px 24px 64px;position:relative;font-family:Inter,"Zen Kaku Gothic New",sans-serif;color:#181818}
-.colour .home{font-family:"Zen Kaku Gothic New",sans-serif;color:#1d1d1f}
-body.colour{background:#fff}
-body:not(.colour) .pop,body.colour .mono{display:none}
-.home nav{align-items:center;font-size:13px;font-weight:700;position:relative}
-.home nav a{color:inherit;text-decoration:none;font-weight:400;padding:11px 0}
-.colour .home nav a{font-weight:700}
-.label{font:400 11px/1.6 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#66665f;text-transform:uppercase;margin:44px 0 12px}
-.colour .label{font:700 20px/1.4 "Zen Kaku Gothic New",sans-serif;letter-spacing:0;color:#1d1d1f;text-transform:none;text-align:center}
-.home h1.big{font-size:104px;line-height:1;letter-spacing:-.07em;margin:28px 0 36px;white-space:nowrap}
-.home h1.big span{color:#73736c}
-.lead{font-size:20px;line-height:1.5;font-weight:600;margin:0 0 40px}
-.home .ph{background:#f3f3f3;font-size:12px}
-.home .mono .ph{background:#e4e4de}
-.home .wide{width:100%;height:220px;border-radius:0}.wide img{border-radius:0}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #cfcfc8;padding:18px 0}
-.item b{font-size:19px;line-height:1.4}.item small{font-size:13px;margin-top:4px;color:#66665f}
-.item .ph{width:64px;height:64px;flex:none}
-.ring{position:relative;width:100%;aspect-ratio:1;margin-top:40px}
-.home .ring .ph{position:absolute;left:13.45%;top:13.45%;width:73.1%;height:73.1%}
-.ring svg{position:absolute;inset:0;width:100%;animation:spin 30s linear infinite}
-.pop h1{font-size:32px;line-height:1.4;letter-spacing:0;text-align:center;margin:32px 0 8px}
-.pop>p{font-size:14px;text-align:center;margin:0 0 40px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
-.cell{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.cell .ph{width:132px;height:132px;border:8px solid var(--c)}
-.cell b{font-size:15px}.cell small{font-size:12px;line-height:1.4;color:#555}
-.colour .shared{text-align:center}
-.blob{position:absolute;border-radius:60% 40% 55% 45%;pointer-events:none}
-.burst{z-index:9;animation:burst 1.6s ease-out forwards}
-@keyframes burst{0%{clip-path:circle(0 at 50% 100%)}45%{clip-path:circle(150% at 50% 100%);opacity:1}100%{clip-path:circle(150% at 50% 100%);opacity:0}}
+.btn{font:inherit;min-height:44px;padding:4px 24px;border:1px solid #2e2c2b;border-radius:99px;background:#fff;color:inherit;cursor:pointer}
+.btn[aria-pressed=true]{background:#2e2c2b;color:#fff}.btn:disabled{opacity:.4}
+svg{display:block;margin:auto;overflow:visible;font-family:"Shippori Mincho",serif}
+#slip{width:230px;margin:24px auto 0;background:#fffdf7;border:2px solid #b7372c;outline:1px solid #b7372c;outline-offset:4px;padding:16px;text-align:center;box-shadow:0 12px 32px #0001;transform-origin:top;animation:unfold .9s ease-out}
+@keyframes unfold{from{transform:scaleY(0);opacity:0}}
+#slip .big{writing-mode:vertical-rl;font:700 64px/1.2 "Shippori Mincho",serif;color:#b7372c;margin:16px auto;height:2.4em}
+#slip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;text-align:left;font-size:15px;border-top:1px solid #b7372c;padding-top:12px;margin:16px 0 0}#slip dd{margin:0}
+#game{touch-action:pan-y;cursor:grab;user-select:none;width:100%;max-width:320px}
+#meter{position:relative;height:6px;background:#eee9e1;border-radius:3px;margin:24px 0}
+#zone{position:absolute;height:6px;background:#6f9e8a}#mark{position:absolute;top:-7px;width:2px;height:20px;background:#2e2c2b}
+.card{width:220px;margin:auto;padding:24px 0;background:#fffdf7;border:1px solid #c6a15b;outline:6px solid #f4eee2;position:relative}
+#kanji{font:140px/1.3 "Yuji Syuku","Shippori Mincho",serif}
+.seal{position:absolute;right:14px;bottom:14px;background:#b7372c;color:#fff;font:16px/1 "Shippori Mincho",serif;padding:6px}

@@ -2,7 +2,7 @@
 // ルール: "  " の中の文字だけ変える。 " と , は消さない。★が付いた所は未入力。
 window.CONTENT = {
   // 名前（ローマ字）
-  name: "★NAME",
+  name: "Yuto Matsui",
   // 呼んでほしい名前
   nickname: "★Nickname",
   // ひとこと自己紹介（英語）
