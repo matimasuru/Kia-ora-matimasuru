@@ -16,7 +16,6 @@ window.CONTENT = {
   likes: [
     { title: "Sushi & sukiyaki",  ask: "Have you tried sukiyaki?",   photo: "images/sushi.jpg" },
     { title: "Coding & AI",       ask: "Ask me what I'm building.",  photo: "images/coding.jpg" },
-    { title: "Doraemon",          ask: "Which gadget would you pick?", photo: "images/doraemon.jpg" },
     { title: "Swimming & skiing", ask: "Where do you ski in NZ?",    photo: "images/ski.jpg" }
   ],
   // 簡単な日本語: [読み方, 日本語, 意味]

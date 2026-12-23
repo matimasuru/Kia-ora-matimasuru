@@ -28,7 +28,7 @@ $("hello").textContent=C.greeting||"Kia ora!";
 $("intro").textContent=C.intro;
 if(ok(C.nickname))$("nick").textContent="Please call me "+C.nickname+".";
 photo($("me"),"images/me.jpg");
-C.likes.forEach((l,n)=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<div class="ph">${["寿","創","夢","雪"][n%4]}</div><div><b></b><small></small></div>`;d.querySelector("b").textContent=l.title;d.querySelector("small").textContent=l.ask;$("likes").append(d);photo(d.firstChild,l.photo)});
+C.likes.forEach((l,n)=>{const d=document.createElement("div");d.className="row";d.innerHTML=`<div class="ph">${["寿","創","雪"][n%3]}</div><div><b></b><small></small></div>`;d.querySelector("b").textContent=l.title;d.querySelector("small").textContent=l.ask;$("likes").append(d);photo(d.firstChild,l.photo)});
 if(ok(C.hometown))$("town").textContent=C.hometown;else $("from").hidden=true;
 if(ok(C.recommend))$("rec").textContent=C.recommend;
 C.words.forEach(([r,j,m])=>$("words").insertAdjacentHTML("beforeend",`<div class="word"><span>${r} <small lang="ja">${j}</small></span><small>${m}</small></div>`));
